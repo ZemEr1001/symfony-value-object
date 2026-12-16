@@ -51,8 +51,8 @@ doctrine_value_object:
 ## Быстрый пример
 
 ```php
-use ZemEr1001\ValueObject\AbstractTypes\NonEmptyString;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\NonEmptyString;
 
 #[DoctrineType]
 final readonly class Email extends NonEmptyString

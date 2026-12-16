@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace ZemEr1001\ValueObject\Normalizer;
 
-use ZemEr1001\ValueObject\ListCreateFromArray;
-use ZemEr1001\ValueObject\ListToScalarArray;
-use ZemEr1001\ValueObject\ListTryCreateFromArray;
 use Symfony\Component\Serializer\Exception\LogicException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use ZemEr1001\ValueObject\ValueObject\Contract\List\ListCreateFromArray;
+use ZemEr1001\ValueObject\ValueObject\Contract\List\ListToScalarArray;
+use ZemEr1001\ValueObject\ValueObject\Contract\List\ListTryCreateFromArray;
 
 final class ListNormalizer implements NormalizerInterface, DenormalizerInterface
 {

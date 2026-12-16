@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace ZemEr1001\ValueObject\Normalizer;
 
 use DateTimeImmutable;
-use ZemEr1001\ValueObject\AbstractTypes\AbstractDateTime;
 use Symfony\Component\Serializer\Exception\InvalidArgumentException;
 use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\AbstractDateTime;
 
 final class DateTimeNormalizer  implements NormalizerInterface, DenormalizerInterface
 {

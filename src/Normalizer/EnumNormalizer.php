@@ -5,11 +5,11 @@ declare(strict_types=1);
 namespace ZemEr1001\ValueObject\Normalizer;
 
 use BackedEnum;
-use ZemEr1001\ValueObject\EnumCreateFromMixed;
-use ZemEr1001\ValueObject\EnumTryCreateFromMixed;
 use Symfony\Component\Serializer\Exception\LogicException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use ZemEr1001\ValueObject\ValueObject\Contract\Enum\EnumCreateFromMixed;
+use ZemEr1001\ValueObject\ValueObject\Contract\Enum\EnumTryCreateFromMixed;
 
 class EnumNormalizer implements NormalizerInterface, DenormalizerInterface
 {

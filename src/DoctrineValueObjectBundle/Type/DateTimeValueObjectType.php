@@ -9,17 +9,17 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Exception\InvalidFormat;
 use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\DBAL\Types\Type;
-use ZemEr1001\ValueObject\ConvertToScalar;
-use ZemEr1001\ValueObject\CreateFrom;
-use ZemEr1001\ValueObject\DateConvertToDateTimeImmutable;
-use ZemEr1001\ValueObject\DateConvertToString;
-use ZemEr1001\ValueObject\DateConvertToTimestamp;
-use ZemEr1001\ValueObject\DateTryCreateFromDateTime;
-use ZemEr1001\ValueObject\DateTryCreateFromString;
-use ZemEr1001\ValueObject\DateTryCreateFromTimestamp;
-use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Exception\DoctrineValueObjectBundleException;
 use Override;
 use Throwable;
+use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Exception\DoctrineValueObjectBundleException;
+use ZemEr1001\ValueObject\ValueObject\Contract\ConvertToScalar;
+use ZemEr1001\ValueObject\ValueObject\Contract\CreateFrom;
+use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateConvertToDateTimeImmutable;
+use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateConvertToString;
+use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateConvertToTimestamp;
+use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateTryCreateFromDateTime;
+use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateTryCreateFromString;
+use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateTryCreateFromTimestamp;
 
 /**
  * Универсальный тип Doctrine для Даты и время

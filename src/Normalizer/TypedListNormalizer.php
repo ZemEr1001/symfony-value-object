@@ -4,12 +4,12 @@ declare(strict_types=1);
 
 namespace ZemEr1001\ValueObject\Normalizer;
 
-use ZemEr1001\ValueObject\TypedListInterface;
 use Symfony\Component\Serializer\Exception\NotNormalizableValueException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareInterface;
 use Symfony\Component\Serializer\Normalizer\DenormalizerAwareTrait;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use ZemEr1001\ValueObject\ValueObject\Contract\List\TypedListInterface;
 
 final class TypedListNormalizer implements NormalizerInterface, DenormalizerInterface, DenormalizerAwareInterface
 {

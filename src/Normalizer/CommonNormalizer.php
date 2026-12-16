@@ -4,13 +4,13 @@ declare(strict_types=1);
 
 namespace ZemEr1001\ValueObject\Normalizer;
 
-use ZemEr1001\ValueObject\ConvertToScalar;
-use ZemEr1001\ValueObject\CreateFrom;
-use ZemEr1001\ValueObject\TryCreateFrom;
 use Stringable;
 use Symfony\Component\Serializer\Exception\LogicException;
 use Symfony\Component\Serializer\Normalizer\DenormalizerInterface;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
+use ZemEr1001\ValueObject\ValueObject\Contract\ConvertToScalar;
+use ZemEr1001\ValueObject\ValueObject\Contract\CreateFrom;
+use ZemEr1001\ValueObject\ValueObject\Contract\TryCreateFrom;
 
 final class CommonNormalizer implements NormalizerInterface, DenormalizerInterface
 {

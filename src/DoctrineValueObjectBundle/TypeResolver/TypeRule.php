@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace ZemEr1001\ValueObject\DoctrineValueObjectBundle\TypeResolver;
 
-use ZemEr1001\ValueObject\CreateFrom;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Exception\DoctrineValueObjectBundleException;
 
 /**

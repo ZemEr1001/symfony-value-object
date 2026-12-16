@@ -23,7 +23,7 @@
 Абстрактный readonly-класс для непустых строк. Реализует `Stringable`, `JsonSerializable`, `ConvertToScalar`, `CreateFrom`, `TryCreateFrom`. Значение обрезается через `trim()`.
 
 ```php
-use ZemEr1001\ValueObject\AbstractTypes\NonEmptyString;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\NonEmptyString;
 
 final readonly class Login extends NonEmptyString {}
 ```
@@ -46,7 +46,7 @@ final readonly class ShortTitle extends LengthLimitString
 Неотрицательное целое число. Принимает числовые строки, приводит к `int`.
 
 ```php
-use ZemEr1001\ValueObject\AbstractTypes\UnsignedInteger;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\UnsignedInteger;
 
 final readonly class Quantity extends UnsignedInteger {}
 ```
@@ -61,7 +61,7 @@ Readonly-обёртка над `DateTimeImmutable`. Поддерживает:
 - `toDateTime()`, `toString(string $format = 'Y-m-d H:i:s')`, `toTimestamp()`.
 
 ```php
-use ZemEr1001\ValueObject\AbstractTypes\AbstractDateTime;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\AbstractDateTime;
 
 final readonly class CreatedAt extends AbstractDateTime {}
 ```
@@ -77,7 +77,7 @@ final readonly class CreatedAt extends AbstractDateTime {}
 - `toScalarArray()`, `jsonSerialize()`, `count()`, `isEmpty()`, итерация через `foreach`.
 
 ```php
-use ZemEr1001\ValueObject\AbstractTypes\AbstractList;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\AbstractList;
 
 final class Emails extends AbstractList
 {
@@ -104,12 +104,3 @@ Readonly-идентификаторы с валидацией формата и 
 
 - `Exception\ValueObjectCreateException` — ошибка создания значения. Содержит `getDescription()`, `getFieldName()`, `getValue()`.
 - `Exception\ValueObjectLogicException` — ошибка логики/преобразования.
-
-## `Optional`
-
-Контейнер для опционального значения:
-
-```php
-$empty = Optional::nullable();      // isNull() === true, toScalar() === null
-$value = Optional::of($email);      // toScalar() вернёт скаляр Email
-```

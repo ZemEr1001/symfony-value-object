@@ -9,13 +9,13 @@ use Doctrine\DBAL\Platforms\AbstractPlatform;
 use Doctrine\DBAL\Types\Exception\InvalidFormat;
 use Doctrine\DBAL\Types\Exception\InvalidType;
 use Doctrine\DBAL\Types\Type;
-use ZemEr1001\ValueObject\AbstractTypes\UnsignedInteger;
-use ZemEr1001\ValueObject\ConvertToScalar;
-use ZemEr1001\ValueObject\CreateFrom;
-use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType\DbType;
-use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
 use Override;
 use Throwable;
+use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType\DbType;
+use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
+use ZemEr1001\ValueObject\ValueObject\AbstractType\UnsignedInteger;
+use ZemEr1001\ValueObject\ValueObject\Contract\ConvertToScalar;
+use ZemEr1001\ValueObject\ValueObject\Contract\CreateFrom;
 
 /**
  * Универсальный тип Doctrine для ValueObject
