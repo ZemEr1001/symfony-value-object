@@ -6,7 +6,7 @@
 src/                             исходный код библиотеки (PSR-4: ZemEr1001\ValueObject\)
   AbstractTypes/                 базовые абстрактные ValueObject
   DoctrineValueObjectBundle/     Symfony-бандл, Doctrine-типы, compiler pass
-  Normalizer/                    нормализаторы Symfony Serializer
+  Normalizer/                    нормализаторы Symfony Serializer и NormalizerBundle
 docker/php/Dockerfile            образ PHP 8.5 + Composer
 docker/compose.yaml              сервис php для локальной разработки
 Taskfile.yml                     команды запуска тестов и проверок
@@ -69,7 +69,9 @@ task lint
 
 - имя: `zem-er-1001/symfony-value-object`;
 - автозагрузка: `ZemEr1001\ValueObject\` → `src/`;
-- точка входа бандла: `ZemEr1001\ValueObject\DoctrineValueObjectBundle\DoctrineValueObjectBundle`.
+- точки входа бандлов:
+  - `ZemEr1001\ValueObject\DoctrineValueObjectBundle\DoctrineValueObjectBundle` (Doctrine-типы);
+  - `ZemEr1001\ValueObject\Normalizer\NormalizerBundle` (нормализаторы Serializer).
 
 Для подключения из другого проекта через локальный путь или VCS-репозиторий используйте стандартные возможности Composer:
 

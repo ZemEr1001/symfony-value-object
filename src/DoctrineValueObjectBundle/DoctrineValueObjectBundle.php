@@ -19,11 +19,6 @@ use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Type\DateTimeValueObjectType
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Type\ListValueObjectType;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Type\ValueObjectType;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\TypeResolver\TypeResolver;
-use ZemEr1001\ValueObject\Normalizer\CommonNormalizer;
-use ZemEr1001\ValueObject\Normalizer\DateTimeNormalizer;
-use ZemEr1001\ValueObject\Normalizer\EnumNormalizer;
-use ZemEr1001\ValueObject\Normalizer\ListNormalizer;
-use ZemEr1001\ValueObject\Normalizer\TypedListNormalizer;
 use ZemEr1001\ValueObject\ValueObject\Contract\ConvertToScalar;
 use ZemEr1001\ValueObject\ValueObject\Contract\CreateFrom;
 use ZemEr1001\ValueObject\ValueObject\Contract\Date\DateConvertToDateTimeImmutable;
@@ -118,24 +113,6 @@ final class DoctrineValueObjectBundle extends AbstractBundle
         $resolverDef->setArguments([$typeRules]);
         $resolverDef->setPublic(true);
         $container->setDefinition('doctrine_value_object.type_resolver', $resolverDef);
-
-        // Регистрируем нормализаторы Serializer
-        $services = $configurator->services();
-
-        $services->set(DateTimeNormalizer::class)
-            ->tag('serializer.normalizer', ['priority' => 100]);
-
-        $services->set(EnumNormalizer::class)
-            ->tag('serializer.normalizer', ['priority' => 100]);
-
-        $services->set(TypedListNormalizer::class)
-            ->tag('serializer.normalizer', ['priority' => 100]);
-
-        $services->set(ListNormalizer::class)
-            ->tag('serializer.normalizer', ['priority' => 50]);
-
-        $services->set(CommonNormalizer::class)
-            ->tag('serializer.normalizer', ['priority' => -100]);
     }
 
     #[Override]

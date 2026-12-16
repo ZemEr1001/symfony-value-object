@@ -7,11 +7,6 @@ namespace ZemEr1001\ValueObject\Tests\Unit\Bundle;
 use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\DoctrineValueObjectBundle;
-use ZemEr1001\ValueObject\Normalizer\CommonNormalizer;
-use ZemEr1001\ValueObject\Normalizer\DateTimeNormalizer;
-use ZemEr1001\ValueObject\Normalizer\EnumNormalizer;
-use ZemEr1001\ValueObject\Normalizer\ListNormalizer;
-use ZemEr1001\ValueObject\Normalizer\TypedListNormalizer;
 
 final class DoctrineValueObjectBundleTest extends TestCase
 {
@@ -30,16 +25,6 @@ final class DoctrineValueObjectBundleTest extends TestCase
             $container->getParameter('doctrine_value_object.type_rules')
         );
         $this->assertTrue($container->hasDefinition('doctrine_value_object.type_resolver'));
-
-        foreach ([
-            DateTimeNormalizer::class,
-            EnumNormalizer::class,
-            TypedListNormalizer::class,
-            ListNormalizer::class,
-            CommonNormalizer::class,
-        ] as $normalizer) {
-            $this->assertTrue($container->hasDefinition($normalizer), $normalizer . ' must be registered');
-        }
     }
 
     public function testExtensionUsesCustomTypeRules(): void

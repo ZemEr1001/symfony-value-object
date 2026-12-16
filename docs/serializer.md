@@ -1,6 +1,13 @@
 # Symfony Serializer и нормализаторы
 
-Бандл автоматически регистрирует нормализаторы в контейнере с тегом `serializer.normalizer`:
+`NormalizerBundle` автоматически регистрирует нормализаторы в контейнере с тегом `serializer.normalizer`:
+
+```php
+// config/bundles.php
+return [
+    ZemEr1001\ValueObject\Normalizer\NormalizerBundle::class => ['all' => true],
+];
+```
 
 | Нормализатор | Приоритет | Назначение |
 |---|---|---|
@@ -72,7 +79,9 @@ $serializer->normalize($createdAt, context: [
 - нормализация обходит элементы и нормализует каждый через вложенный нормализатор;
 - денормализация получает тип элементов через `getElementClass()`, денормализует массив `ElementClass[]` и создаёт коллекцию через конструктор.
 
-Для корректной работы в составе `Serializer` должен быть зарегистрированы в  `config/packages/serializer.php`.
+Для корректной работы `TypedListNormalizer` должен быть зарегистрирован в `Serializer` (автоматически — через `NormalizerBundle`).
+
+Пример ручной регистрации:
 
 ```php
 ... 
@@ -88,7 +97,7 @@ return App::config([
         CommonNormalizer::class => [
             'tags' => [[
                 'name' => 'serializer.normalizer',
-                'priority' => 1000,
+                'priority' => 10,
             ]],
         ],
         EnumNormalizer::class => [
@@ -100,7 +109,7 @@ return App::config([
         ListNormalizer::class => [
             'tags' => [[
                 'name' => 'serializer.normalizer',
-                'priority' => 1000,
+                'priority' => 100,
             ]],
         ],
         DateTimeNormalizer::class => [

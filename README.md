@@ -1,6 +1,6 @@
 # Symfony Value Object
 
-Библиотека для описания доменных ValueObject и Symfony-бандл для их автоматической интеграции с Doctrine DBAL и Symfony Serializer.
+Библиотека для описания доменных ValueObject и Symfony-бандлы для их автоматической интеграции с Doctrine DBAL и Symfony Serializer.
 
 ## Возможности
 
@@ -8,7 +8,7 @@
 - Атрибут `#[DoctrineType]` для автоматической регистрации ValueObject как типа Doctrine.
 - Универсальные Doctrine-типы: `ValueObjectType`, `ListValueObjectType`, `DateTimeValueObjectType`.
 - Нормализаторы Symfony Serializer: `CommonNormalizer`, `DateTimeNormalizer`, `EnumNormalizer`, `ListNormalizer`, `TypedListNormalizer`.
-- Автоматическая регистрация нормализаторов и Doctrine-типов через Symfony-бандл.
+- Автоматическая регистрация нормализаторов (`NormalizerBundle`) и Doctrine-типов (`DoctrineValueObjectBundle`) через Symfony-бандлы.
 - Готовое окружение для разработки: Docker Compose + Taskfile.
 
 ## Установка
@@ -24,10 +24,15 @@ composer require zem-er-1001/symfony-value-object
 Symfony Flex подключит бандл автоматически. При ручной регистрации добавьте его в `config/bundles.php`:
 
 ```php
+```php
 return [
     // ...
     ZemEr1001\ValueObject\DoctrineValueObjectBundle\DoctrineValueObjectBundle::class => ['all' => true],
+    ZemEr1001\ValueObject\Normalizer\NormalizerBundle::class => ['all' => true],
 ];
+```
+
+`DoctrineValueObjectBundle` отвечает за интеграцию с Doctrine DBAL, `NormalizerBundle` — за регистрацию нормализаторов Symfony Serializer. Бандлы можно подключать независимо друг от друга.
 ```
 
 ValueObject-классы регистрируются как сервисы с `autoconfigure: true` — бандл найдёт их по атрибуту `#[DoctrineType]`:

@@ -11,6 +11,8 @@ return [
 
 Alias конфигурации: `doctrine_value_object`.
 
+Бандл отвечает только за Doctrine-типы. Для автоматической регистрации нормализаторов Symfony Serializer подключите `ZemEr1001\ValueObject\Normalizer\NormalizerBundle` (см. [serializer.md](serializer.md)).
+
 ## Конфигурация
 
 ```yaml
