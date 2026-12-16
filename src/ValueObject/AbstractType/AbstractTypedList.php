@@ -38,6 +38,7 @@ abstract class AbstractTypedList implements IteratorAggregate, Countable, ListIs
     public function append(object $item): void
     {
         $this->items[++$this->lastIndex] = $item;
+        $this->onAppend($item);
     }
 
 

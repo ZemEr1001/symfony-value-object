@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace ZemEr1001\ValueObject\ValueObject\AbstractType;
 
-use;
 use ArrayIterator;
 use BackedEnum;
 use Countable;

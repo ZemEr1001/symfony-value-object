@@ -66,7 +66,7 @@ use ZemEr1001\ValueObject\ValueObject\AbstractType\AbstractDateTime;
 final readonly class CreatedAt extends AbstractDateTime {}
 ```
 
-Для локализованных названий полей можно объявить константу `NAME_RU`.
+Для локализованных названий полей можно объявить константу `DOMAIN_NAME`.
 
 ### `AbstractTypes\AbstractList`
 

@@ -8,13 +8,27 @@ use JsonSerializable;
 use ReflectionClass;
 use Stringable;
 use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
+use ZemEr1001\ValueObject\ValueObject\Contract\ContainsValidators;
 use ZemEr1001\ValueObject\ValueObject\Contract\ConvertToScalar;
 use ZemEr1001\ValueObject\ValueObject\Contract\CreateFrom;
+use ZemEr1001\ValueObject\ValueObject\Contract\HasDomainName;
+use ZemEr1001\ValueObject\ValueObject\Contract\HasName;
 use ZemEr1001\ValueObject\ValueObject\Contract\TryCreateFrom;
+use ZemEr1001\ValueObject\ValueObject\DefaultNameResolver;
 use ZemEr1001\ValueObject\ValueObject\Validator;
 
-abstract readonly class NonEmptyString implements Stringable, ConvertToScalar, CreateFrom, TryCreateFrom, JsonSerializable
+abstract readonly class NonEmptyString implements
+    Stringable,
+    ConvertToScalar,
+    CreateFrom,
+    TryCreateFrom,
+    JsonSerializable,
+    ContainsValidators,
+    HasName,
+    HasDomainName
 {
+    use DefaultNameResolver;
+
     protected readonly string $value;
 
     public function __construct(string $value)
@@ -23,17 +37,15 @@ abstract readonly class NonEmptyString implements Stringable, ConvertToScalar, C
     }
 
     /**
-     * @return Validator[]
+     * @inheritDoc
      */
-    protected static function validators(): array
+    public static function validators(): iterable
     {
-        return [
-            new Validator(
-                message:  'MUST BE non-empty string.',
-                description: 'должно быть не пустой строкой.',
-                validator: fn (mixed $value) => (is_scalar($value) || $value instanceof Stringable) &&  trim((string) $value) !== ''
-            )
-        ];
+       yield 'non-empty string' => new Validator(
+           message:  'MUST BE non-empty string.',
+           description: 'должно быть не пустой строкой.',
+           validator: fn (mixed $value) => (is_scalar($value) || $value instanceof Stringable) &&  trim((string) $value) !== ''
+       );
     }
 
     public function toScalar(): string
@@ -42,6 +54,7 @@ abstract readonly class NonEmptyString implements Stringable, ConvertToScalar, C
     }
 
     /**
+     * @inheritDoc
      * @throws ValueObjectCreateException - при попытке создать из пустой строки
      */
     public static function from(mixed $value): static
@@ -69,14 +82,6 @@ abstract readonly class NonEmptyString implements Stringable, ConvertToScalar, C
         }
     }
 
-    public static function getDomainName(): string
-    {
-        if (defined(static::class . '::NAME_RU')) {
-            return constant(static::class . '::NAME_RU');
-        }
-        return static::getName();
-    }
-
     public function __toString(): string
     {
         return $this->value;
@@ -84,10 +89,5 @@ abstract readonly class NonEmptyString implements Stringable, ConvertToScalar, C
     public function jsonSerialize(): mixed
     {
         return (string) $this;
-    }
-
-    protected static function getName(): string
-    {
-        return trim((string) preg_replace('/([A-Z])/', ' $1', new ReflectionClass(static::class)->getShortName()));
     }
 }

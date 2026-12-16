@@ -7,12 +7,25 @@ namespace ZemEr1001\ValueObject\ValueObject\AbstractType;
 use ReflectionClass;
 use Stringable;
 use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
+use ZemEr1001\ValueObject\ValueObject\Contract\ContainsValidators;
 use ZemEr1001\ValueObject\ValueObject\Contract\ConvertToScalar;
 use ZemEr1001\ValueObject\ValueObject\Contract\CreateFrom;
+use ZemEr1001\ValueObject\ValueObject\Contract\HasDomainName;
+use ZemEr1001\ValueObject\ValueObject\Contract\HasName;
 use ZemEr1001\ValueObject\ValueObject\Contract\TryCreateFrom;
+use ZemEr1001\ValueObject\ValueObject\DefaultNameResolver;
 
-abstract readonly class UnsignedInteger implements ConvertToScalar, CreateFrom, TryCreateFrom, Stringable
+abstract readonly class UnsignedInteger implements
+    ConvertToScalar,
+    CreateFrom,
+    TryCreateFrom,
+    Stringable,
+    ContainsValidators,
+    HasName,
+    HasDomainName
 {
+    use DefaultNameResolver;
+
     protected int $value;
 
     public function __construct(int $value)
@@ -31,7 +44,7 @@ abstract readonly class UnsignedInteger implements ConvertToScalar, CreateFrom, 
     }
 
     /**
-     * Попытка создать объект из переданого значения, в случае неудачи выбросит исключение
+     * @inheritDoc
      *
      * @throws ValueObjectCreateException - при попытке создать не из числа или из отрицательного числа
      */
@@ -50,8 +63,7 @@ abstract readonly class UnsignedInteger implements ConvertToScalar, CreateFrom, 
     }
 
     /**
-     * Попытка создать объект из переданого значения, в случае неудачи вернет `null`
-     *
+     * @inheritDoc
      */
     public static function tryFrom(mixed $value): ?static
     {
@@ -61,19 +73,6 @@ abstract readonly class UnsignedInteger implements ConvertToScalar, CreateFrom, 
         }
 
         return null;
-    }
-
-    protected static function getName(): string
-    {
-        return trim((string) preg_replace('/([A-Z])/', ' $1', new ReflectionClass(static::class)->getShortName()));
-    }
-
-    public static function getDomainName(): string
-    {
-        if (defined(static::class . '::NAME_RU')) {
-            return constant(static::class . '::NAME_RU');
-        }
-        return static::getName();
     }
 
     public function __toString(): string

@@ -7,9 +7,12 @@ use Stringable;
 use TypeError;
 use ValueError;
 use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
+use ZemEr1001\ValueObject\ValueObject\DefaultNameResolver;
 
 trait StringBackedEnumTrait
 {
+    use DefaultNameResolver;
+
     /**
      * @throws ValueObjectCreateException - в случае если невозможно создать из переданного значения
      */
@@ -52,8 +55,8 @@ trait StringBackedEnumTrait
 
     protected static function getDomainName(): string
     {
-        if (defined(static::class . '::NAME_RU')) {
-            return constant(static::class . '::NAME_RU');
+        if (defined(static::class . '::DOMAIN_NAME')) {
+            return constant(static::class . '::DOMAIN_NAME');
         }
         return static::getName();
     }

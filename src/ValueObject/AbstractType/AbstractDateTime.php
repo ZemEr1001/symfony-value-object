@@ -175,8 +175,8 @@ abstract readonly class AbstractDateTime implements
 
     public static function getDomainName(): string
     {
-        if (defined(static::class . '::NAME_RU')) {
-            return constant(static::class . '::NAME_RU');
+        if (defined(static::class . '::DOMAIN_NAME')) {
+            return constant(static::class . '::DOMAIN_NAME');
         }
         return static::getName();
     }

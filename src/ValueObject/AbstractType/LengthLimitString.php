@@ -14,9 +14,10 @@ abstract readonly class LengthLimitString extends NonEmptyString
     /**
      * @inheritDoc
      */
-    protected static function validators(): array
+    public static function validators(): iterable
     {
-        return parent::validators() + [
+        yield from parent::validators();
+        yield 'length limit' => [
             new Validator(
                 message:  'MUST BE less than "' . static::LENGTH_LIMIT . '" string length.',
                 description: 'должно быть строкой с длиной не более "' . static::LENGTH_LIMIT . '" символов.',

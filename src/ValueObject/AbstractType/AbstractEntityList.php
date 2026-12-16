@@ -35,6 +35,7 @@ abstract class AbstractEntityList implements IteratorAggregate, Countable, ListI
     public function append(object $item): void
     {
         $this->items[++$this->lastIndex] = $item;
+        $this->onAppend($item);
     }
 
 
