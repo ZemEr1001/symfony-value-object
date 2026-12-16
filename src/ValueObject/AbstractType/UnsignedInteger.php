@@ -14,6 +14,7 @@ use ZemEr1001\ValueObject\ValueObject\Contract\HasDomainName;
 use ZemEr1001\ValueObject\ValueObject\Contract\HasName;
 use ZemEr1001\ValueObject\ValueObject\Contract\TryCreateFrom;
 use ZemEr1001\ValueObject\ValueObject\DefaultNameResolver;
+use ZemEr1001\ValueObject\ValueObject\Validator;
 
 abstract readonly class UnsignedInteger implements
     ConvertToScalar,
@@ -38,9 +39,16 @@ abstract readonly class UnsignedInteger implements
         return $this->value;
     }
 
-    public static function validate(mixed $value): bool
+    /**
+     * @inheritDoc
+     */
+    public static function validators(): iterable
     {
-        return is_numeric($value) && (int) $value >= 0;
+        yield 'unsigned integer' => new Validator(
+            message:  'MUST BE a positive integer.',
+            description: 'должно быть неотрицательным целым числом',
+            validator: fn (mixed $value) => is_numeric($value) && (int) $value >= 0,
+        );
     }
 
     /**
@@ -50,16 +58,18 @@ abstract readonly class UnsignedInteger implements
      */
     public static function from(mixed $value): static
     {
-        if (static::validate($value)) {
-            return new static((int) ($value));
+        foreach (static::validators() as $validator) {
+            if (!($validator)($value)) {
+                throw new ValueObjectCreateException(
+                    message: sprintf('"%s" %s', static::getName(), $validator->message),
+                    description: sprintf('"%s" %s', static::getDomainName(), $validator->description),
+                    fieldName: static::getDomainName(),
+                    value: $value,
+                );
+            }
         }
 
-        throw new ValueObjectCreateException(
-            message: '"' . static::getName() . '" MUST BE a positive integer.',
-            description: '"' . static::getDomainName() . '" должно быть неотрицательным целым числом.',
-            fieldName: static::getDomainName(),
-            value: $value,
-        );
+        return new static((int) $value);
     }
 
     /**
