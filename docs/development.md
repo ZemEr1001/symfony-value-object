@@ -7,7 +7,7 @@ src/                             исходный код библиотеки (P
   AbstractTypes/                 базовые абстрактные ValueObject
   DoctrineValueObjectBundle/     Symfony-бандл, Doctrine-типы, compiler pass
   Normalizer/                    нормализаторы Symfony Serializer
-docker/php/Dockerfile            образ PHP 8.3 + Composer
+docker/php/Dockerfile            образ PHP 8.5 + Composer
 docker/compose.yaml              сервис php для локальной разработки
 Taskfile.yml                     команды запуска тестов и проверок
 tests/                           PHPUnit-тесты и фикстуры

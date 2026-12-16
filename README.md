@@ -17,7 +17,7 @@
 composer require zem-er-1001/symfony-value-object
 ```
 
-Требования: PHP >= 8.3, Doctrine DBAL ^4.0, Symfony ^7.1 или ^8.0.
+Требования: PHP >= 8.5, Doctrine DBAL ^4.0, Symfony ^7.1 или ^8.0.
 
 ## Подключение бандла
 
