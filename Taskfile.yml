@@ -1,0 +1,55 @@
+version: '3'
+
+vars:
+  COMPOSE: docker compose -f docker/compose.yaml
+
+tasks:
+  build:
+    desc: Собрать Docker-образ PHP
+    cmds:
+      - '{{.COMPOSE}} build'
+
+  install:
+    desc: Установить Composer-зависимости
+    cmds:
+      - '{{.COMPOSE}} run --rm php composer install'
+
+  update:
+    desc: Обновить Composer-зависимости
+    cmds:
+      - '{{.COMPOSE}} run --rm php composer update'
+
+  test:
+    desc: Запустить PHPUnit
+    cmds:
+      - '{{.COMPOSE}} run --rm php vendor/bin/phpunit'
+
+  phpstan:
+    desc: Запустить статический анализ PHPStan
+    cmds:
+      - '{{.COMPOSE}} run --rm php vendor/bin/phpstan analyse'
+
+  lint:
+    desc: Запустить все проверки (PHPStan)
+    cmds:
+      - task: phpstan
+
+  shell:
+    desc: Открыть shell внутри контейнера
+    cmds:
+      - '{{.COMPOSE}} run --rm php sh'
+
+  up:
+    desc: Поднять контейнеры в фоне
+    cmds:
+      - '{{.COMPOSE}} up -d'
+
+  down:
+    desc: Остановить и удалить контейнеры
+    cmds:
+      - '{{.COMPOSE}} down'
+
+  clean:
+    desc: Очистить кэш PHPUnit и временные файлы
+    cmds:
+      - rm -rf .phpunit.cache .phpunit.result.cache build var

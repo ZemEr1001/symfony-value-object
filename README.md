@@ -1,0 +1,107 @@
+# Symfony Value Object
+
+Библиотека для описания доменных ValueObject и Symfony-бандл для их автоматической интеграции с Doctrine DBAL и Symfony Serializer.
+
+## Возможности
+
+- Базовые абстракции ValueObject: строки, целые числа, даты, списки, ULID, MongoDB ObjectId.
+- Атрибут `#[DoctrineType]` для автоматической регистрации ValueObject как типа Doctrine.
+- Универсальные Doctrine-типы: `ValueObjectType`, `ListValueObjectType`, `DateTimeValueObjectType`.
+- Нормализаторы Symfony Serializer: `CommonNormalizer`, `DateTimeNormalizer`, `EnumNormalizer`, `ListNormalizer`, `TypedListNormalizer`.
+- Автоматическая регистрация нормализаторов и Doctrine-типов через Symfony-бандл.
+- Готовое окружение для разработки: Docker Compose + Taskfile.
+
+## Установка
+
+```bash
+composer require zem-er-1001/symfony-value-object
+```
+
+Требования: PHP >= 8.3, Doctrine DBAL ^4.0, Symfony ^7.1 или ^8.0.
+
+## Подключение бандла
+
+Symfony Flex подключит бандл автоматически. При ручной регистрации добавьте его в `config/bundles.php`:
+
+```php
+return [
+    // ...
+    ZemEr1001\ValueObject\DoctrineValueObjectBundle\DoctrineValueObjectBundle::class => ['all' => true],
+];
+```
+
+ValueObject-классы регистрируются как сервисы с `autoconfigure: true` — бандл найдёт их по атрибуту `#[DoctrineType]`:
+
+```yaml
+# config/services.yaml
+services:
+    App\Domain\ValueObject\:
+        resource: '../src/Domain/ValueObject/'
+        autoconfigure: true
+```
+
+Конфигурация бандла необязательна (по умолчанию используются встроенные `type_rules`):
+
+```yaml
+# config/packages/doctrine_value_object.yaml
+doctrine_value_object:
+    type_rules: ... # переопределение правил выбора Doctrine-типа
+```
+
+## Быстрый пример
+
+```php
+use ZemEr1001\ValueObject\AbstractTypes\NonEmptyString;
+use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType;
+
+#[DoctrineType]
+final readonly class Email extends NonEmptyString
+{
+}
+```
+
+```php
+use Doctrine\ORM\Mapping as ORM;
+
+#[ORM\Entity]
+final class User
+{
+    #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    private ?int $id = null;
+
+    #[ORM\Column(type: Email::class)]
+    private Email $email;
+
+    public function __construct(Email $email)
+    {
+        $this->email = $email;
+    }
+}
+```
+
+```php
+$email = Email::from('user@example.com');
+echo $email->toScalar(); // user@example.com
+```
+
+## Документация
+
+- [ValueObject: базовые типы и интерфейсы](docs/value-objects.md)
+- [Symfony-бандл и Doctrine-типы](docs/doctrine-bundle.md)
+- [Symfony Serializer и нормализаторы](docs/serializer.md)
+- [Разработка, Docker и Taskfile](docs/development.md)
+
+## Разработка
+
+```bash
+task build    # собрать Docker-образ
+task install  # установить зависимости
+task test     # запустить тесты
+task lint     # PHPStan
+```
+
+Подробнее — в [docs/development.md](docs/development.md).
+
+## Лицензия
+
+MIT.
