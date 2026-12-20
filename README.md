@@ -14,11 +14,22 @@
 
 ## Установка
 
+Добавить репозиторий в `composer.json`:
+```bash
+    "repositories": [
+        {
+            "type": "github",
+            "url": "https://github.com/ZemEr1001/symfony-value-object"
+        }
+    ],
+```
+
+Установить пакет
 ```bash
 composer require zem-er-1001/symfony-value-object
 ```
 
-Требования: PHP >= 8.5, Doctrine DBAL ^4.0, Symfony ^7.1 или ^8.0.
+Требования: PHP >= 8.5, Doctrine DBAL >=4.0 <4.6, Symfony ^7.1 или ^8.0.
 
 ## Подключение бандла
 
