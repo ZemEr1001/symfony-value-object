@@ -107,6 +107,10 @@ bin/console debug:value-object:types
 - [Symfony Serializer и нормализаторы](docs/serializer.md)
 - [Разработка, Docker и Taskfile](docs/development.md)
 
+## Демо
+
+Проект демонстрирующий возможности библиотеки: [symfony-value-object-demo](https://github.com/ZemEr1001/symfony-value-object-demo)
+
 ## Разработка
 
 ```bash
