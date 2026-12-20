@@ -6,7 +6,7 @@
 
 - Базовые абстракции ValueObject: строки, целые числа, даты, списки, ULID, MongoDB ObjectId.
 - Атрибут `#[DoctrineType]` для автоматической регистрации ValueObject как типа Doctrine.
-- Универсальные Doctrine-типы: `ValueObjectType`, `ListValueObjectType`, `DateTimeValueObjectType`.
+- Универсальные Doctrine-типы для любой БД (делегирование платформенным типам Doctrine DBAL): `ValueObjectType`, `ListValueObjectType`, `DateTimeValueObjectType`.
 - Нормализаторы Symfony Serializer: `CommonNormalizer`, `DateTimeNormalizer`, `EnumNormalizer`, `ListNormalizer`, `TypedListNormalizer`.
 - Автоматическая регистрация нормализаторов (`NormalizerBundle`) и Doctrine-типов (`DoctrineValueObjectBundle`) через Symfony-бандлы.
 - Готовое окружение для разработки: Docker Compose + Taskfile.

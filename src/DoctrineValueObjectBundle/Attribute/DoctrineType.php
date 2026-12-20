@@ -20,8 +20,8 @@ use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType\DbTyp
 final readonly class DoctrineType
 {
     public function __construct(
-        public ?string $name =null,
-        public ?DbType $dbType = null,
+        public ?string $name = null,
+        public DbType|string|null $dbType = null,
     ) {
     }
 }

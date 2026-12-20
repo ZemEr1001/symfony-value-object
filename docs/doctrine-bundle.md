@@ -71,7 +71,7 @@ final readonly class Email extends NonEmptyString {}
 ```
 
 - `name` — имя Doctrine-типа. Если не указано, используется FQCN класса ValueObject.
-- `dbType` — явный тип колонки: `DbType::Integer`, `Bigint`, `Float`, `String`, `Boolean`. Если не указан, тип колонки и binding type определяются по возвращаемому типу метода `toScalar()`.
+- `dbType` — явный тип колонки: любой встроенный тип Doctrine DBAL через `DbType` (`Integer`, `Bigint`, `SmallInt`, `Float`, `Decimal`, `String`, `Text`, `Boolean`, `Guid`, `Binary`, `Blob`, `Date`, `Time`, `DateTime`, `DateTimeTz`, `DateTimeUtc`, `Json`, `Jsonb` и т.д.) либо имя типа строкой (включая собственный зарегистрированный тип). Если не указан, тип колонки и binding type определяются по возвращаемому типу метода `toScalar()` (`string`, `int`, `float`, `bool`, `array` → JSON).
 
 ### Использование в сущности Doctrine
 
@@ -93,18 +93,18 @@ private Email $email;
 
 Универсальный тип для скалярных ValueObject (`CreateFrom` + `ConvertToScalar`).
 
-- `convertToDatabaseValue()` вызывает `toScalar()`;
-- `convertToPHPValue()` вызывает `from()`;
-- `getSQLDeclaration()` использует `DbType` либо тип возврата `toScalar()` (`string`, `int`, `float`, `bool`);
+- `convertToDatabaseValue()` вызывает `toScalar()` и передаёт значение в выбранный тип Doctrine DBAL;
+- `convertToPHPValue()` преобразует значение через выбранный тип Doctrine DBAL и вызывает `from()`;
+- `getSQLDeclaration()`, `getBindingType()` и SQL-преобразования делегируются выбранному типу Doctrine DBAL, поэтому используются возможности конкретной БД (VARCHAR/TEXT, JSON/JSONB, BOOLEAN и т.д.);
 - поддерживает `null`.
 
 ### `Type\ListValueObjectType`
 
-Наследник `JsonbType` для списков (`ListCreateFromArray` + `ListToScalarArray`). В БД хранит JSON-массив скаляров.
+Тип для списков (`ListCreateFromArray` + `ListToScalarArray`). В БД хранит JSON-массив скаляров, используя платформенный JSON-тип Doctrine DBAL (например, `JSON` в PostgreSQL/MySQL, `CLOB` в SQLite). Тип колонки можно переопределить через `dbType` (например, `DbType::Jsonb`).
 
 ### `Type\DateTimeValueObjectType`
 
-Хранит дату в формате `Y-m-d H:i:s.uP` в колонке `TIMESTAMP(3) WITH TIME ZONE`. При чтении восстанавливает ValueObject через `tryFromDateTime`, `tryFromString` или `tryFromTimestamp`.
+Хранит дату в платформенном типе даты со временем (по умолчанию `datetimetz_immutable`, SQL-декларация и формат берутся из текущей платформы БД: `TIMESTAMP WITH TIME ZONE` в PostgreSQL, `DATETIME` в MySQL/SQLite, `DATETIMEOFFSET` в SQL Server и т.д.). Тип можно переопределить через `dbType` (`DbType::Date`, `DateTime`, `DateTimeTz`, `DateTimeUtc`, `Time`). При чтении восстанавливает ValueObject через `tryFromDateTime`, `tryFromString` или `tryFromTimestamp`.
 
 ## Ручная регистрация типа
 

@@ -13,6 +13,7 @@ use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType;
+use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType\DbType;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\CompilerPass\RegisterDoctrineTypesPass;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Exception\DoctrineValueObjectBundleException;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Type\DateTimeValueObjectType;
@@ -128,7 +129,9 @@ final class DoctrineValueObjectBundle extends AbstractBundle
                 $tagAttributes = ['name' => $attribute->name ?? $reflector->getName()];
 
                 if ($attribute->dbType !== null) {
-                    $tagAttributes['db_type'] = $attribute->dbType->value;
+                    $tagAttributes['db_type'] = $attribute->dbType instanceof DbType
+                        ? $attribute->dbType->value
+                        : $attribute->dbType;
                 }
 
                 $definition->addTag(RegisterDoctrineTypesPass::TAG, $tagAttributes);

@@ -6,35 +6,48 @@ namespace ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType
 
 use Doctrine\DBAL\ParameterType;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
+use Doctrine\DBAL\Types\Type;
 
+/**
+ * Встроенные типы Doctrine DBAL, которые можно указать для колонки ValueObject.
+ *
+ * Значения совпадают с именами типов Doctrine DBAL (см. Doctrine\DBAL\Types\Types).
+ */
 enum DbType: string
 {
-    case Integer = 'integer';
+    case AsciiString = 'ascii_string';
     case Bigint = 'bigint';
-    case Float = 'float';
-    case String = 'string';
+    case Binary = 'binary';
+    case Blob = 'blob';
     case Boolean = 'boolean';
+    case Date = 'date_immutable';
+    case DateInterval = 'dateinterval';
+    case DateTime = 'datetime_immutable';
+    case DateTimeTz = 'datetimetz_immutable';
+    case DateTimeUtc = 'datetime_utc_immutable';
+    case Decimal = 'decimal';
+    case Enum = 'enum';
+    case Float = 'float';
+    case Guid = 'guid';
+    case Integer = 'integer';
+    case Json = 'json';
+    case JsonObject = 'json_object';
+    case Jsonb = 'jsonb';
+    case JsonbObject = 'jsonb_object';
+    case Number = 'number';
+    case SmallFloat = 'smallfloat';
+    case SmallInt = 'smallint';
+    case String = 'string';
+    case Text = 'text';
+    case Time = 'time_immutable';
 
-
-
-     public function getBindingType(): ParameterType
+    public function getBindingType(): ParameterType
     {
-        return match ($this) {
-            self::String => ParameterType::STRING,
-            self::Bigint, self::Integer => ParameterType::INTEGER,
-            self::Float => ParameterType::STRING,
-            self::Boolean => ParameterType::BOOLEAN,
-        };
+        return Type::getType($this->value)->getBindingType();
     }
 
     public function getSQLDeclaration(array $column, AbstractPlatform $platform): string
     {
-        return match ($this) {
-            self::String => $platform->getStringTypeDeclarationSQL($column),
-            self::Bigint => $platform->getBigIntTypeDeclarationSQL($column),
-            self::Integer => $platform->getIntegerTypeDeclarationSQL($column),
-            self::Float => $platform->getFloatDeclarationSQL($column),
-            self::Boolean => $platform->getBooleanTypeDeclarationSQL($column),
-        };
+        return Type::getType($this->value)->getSQLDeclaration($column, $platform);
     }
 }
