@@ -6,12 +6,9 @@ use ReflectionClass;
 use TypeError;
 use ValueError;
 use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
-use ZemEr1001\ValueObject\ValueObject\DefaultNameResolver;
 
 trait IntBackedEnumTrait
 {
-    use DefaultNameResolver;
-
     /**
      * @throws ValueObjectCreateException - в случае если невозможно создать из переданного значения
      */
@@ -45,5 +42,18 @@ trait IntBackedEnumTrait
         }
 
         return null;
+    }
+
+    protected static function getName(): string
+    {
+        return trim((string) preg_replace('/([A-Z])/', ' $1', new ReflectionClass(static::class)->getShortName()));
+    }
+
+    protected static function getDomainName(): string
+    {
+        if (defined(static::class . '::DOMAIN_NAME')) {
+            return constant(static::class . '::DOMAIN_NAME');
+        }
+        return static::getName();
     }
 }

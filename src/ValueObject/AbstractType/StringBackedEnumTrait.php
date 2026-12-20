@@ -7,12 +7,9 @@ use Stringable;
 use TypeError;
 use ValueError;
 use ZemEr1001\ValueObject\Exception\ValueObjectCreateException;
-use ZemEr1001\ValueObject\ValueObject\DefaultNameResolver;
 
 trait StringBackedEnumTrait
 {
-    use DefaultNameResolver;
-
     /**
      * @throws ValueObjectCreateException - в случае если невозможно создать из переданного значения
      */

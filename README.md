@@ -9,6 +9,7 @@
 - Универсальные Doctrine-типы для любой БД (делегирование платформенным типам Doctrine DBAL): `ValueObjectType`, `ListValueObjectType`, `DateTimeValueObjectType`.
 - Нормализаторы Symfony Serializer: `CommonNormalizer`, `DateTimeNormalizer`, `EnumNormalizer`, `ListNormalizer`, `TypedListNormalizer`.
 - Автоматическая регистрация нормализаторов (`NormalizerBundle`) и Doctrine-типов (`DoctrineValueObjectBundle`) через Symfony-бандлы.
+- Отладочные консольные команды для просмотра зарегистрированных Doctrine-типов и нормализаторов.
 - Готовое окружение для разработки: Docker Compose + Taskfile.
 
 ## Установка
@@ -24,7 +25,6 @@ composer require zem-er-1001/symfony-value-object
 Symfony Flex подключит бандл автоматически. При ручной регистрации добавьте его в `config/bundles.php`:
 
 ```php
-```php
 return [
     // ...
     ZemEr1001\ValueObject\DoctrineValueObjectBundle\DoctrineValueObjectBundle::class => ['all' => true],
@@ -33,9 +33,9 @@ return [
 ```
 
 `DoctrineValueObjectBundle` отвечает за интеграцию с Doctrine DBAL, `NormalizerBundle` — за регистрацию нормализаторов Symfony Serializer. Бандлы можно подключать независимо друг от друга.
-```
 
-ValueObject-классы регистрируются как сервисы с `autoconfigure: true` — бандл найдёт их по атрибуту `#[DoctrineType]`:
+
+ValueObject-классы регистрируются как сервисы только для получения тега автоконфигурации. Контейнер никогда не создает их экземпляры. Бандл найдёт их по атрибуту `#[DoctrineType]`:
 
 ```yaml
 # config/services.yaml
@@ -43,6 +43,7 @@ services:
     App\Domain\ValueObject\:
         resource: '../src/Domain/ValueObject/'
         autoconfigure: true
+        autowire: false
 ```
 
 Конфигурация бандла необязательна (по умолчанию используются встроенные `type_rules`):
@@ -87,6 +88,16 @@ final class User
 ```php
 $email = Email::from('user@example.com');
 echo $email->toScalar(); // user@example.com
+```
+
+## Консольные команды
+
+Бандлы автоматически регистрируют отладочные команды:
+
+- `debug:value-object:types` (подключается с `DoctrineValueObjectBundle`) — выводит таблицу маппинга ValueObject на Doctrine-типы: название типа, класс ValueObject и класс Doctrine Type.
+
+```bash
+bin/console debug:value-object:types
 ```
 
 ## Документация

@@ -17,12 +17,10 @@ abstract readonly class LengthLimitString extends NonEmptyString
     public static function validators(): iterable
     {
         yield from parent::validators();
-        yield 'length limit' => [
-            new Validator(
-                message:  'MUST BE less than "' . static::LENGTH_LIMIT . '" string length.',
-                description: 'должно быть строкой с длиной не более "' . static::LENGTH_LIMIT . '" символов.',
-                validator: fn (mixed $value) => (is_scalar($value) || $value instanceof Stringable) && mb_strlen(trim((string) $value)) <= static::LENGTH_LIMIT
-            )
-        ];
+        yield 'length limit' => new Validator(
+            message:  'MUST BE less than "' . static::LENGTH_LIMIT . '" string length.',
+            description: 'должно быть строкой с длиной не более "' . static::LENGTH_LIMIT . '" символов.',
+            validator: fn (mixed $value) => (is_scalar($value) || $value instanceof Stringable) && mb_strlen(trim((string) $value)) <= static::LENGTH_LIMIT
+        );
     }
 }

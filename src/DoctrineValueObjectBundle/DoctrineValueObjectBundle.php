@@ -12,6 +12,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use Symfony\Component\HttpKernel\Bundle\AbstractBundle;
+use ZemEr1001\ValueObject\Command\DebugValueObjectTypesCommand;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\Attribute\DoctrineType\DbType;
 use ZemEr1001\ValueObject\DoctrineValueObjectBundle\CompilerPass\RegisterDoctrineTypesPass;
@@ -114,6 +115,12 @@ final class DoctrineValueObjectBundle extends AbstractBundle
         $resolverDef->setArguments([$typeRules]);
         $resolverDef->setPublic(true);
         $container->setDefinition('doctrine_value_object.type_resolver', $resolverDef);
+
+        $services = $configurator->services();
+
+        $services->set(DebugValueObjectTypesCommand::class)
+            ->autowire()
+            ->tag('console.command');
     }
 
     #[Override]
