@@ -34,10 +34,10 @@ tasks:
     cmds:
       - task: phpstan
 
-  shell:
-    desc: Открыть shell внутри контейнера
+  bash:
+    desc: Открыть bash внутри контейнера
     cmds:
-      - '{{.COMPOSE}} run --rm php sh'
+      - '{{.COMPOSE}} run --rm php bash'
 
   up:
     desc: Поднять контейнеры в фоне
